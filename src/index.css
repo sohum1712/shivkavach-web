@@ -1,0 +1,443 @@
+@import "tailwindcss";
+
+@theme {
+  /* Custom Mobile-First Breakpoints (preserving Tailwind sm:640, md:768, lg:1024, xl:1280) */
+  --breakpoint-xs: 22.5rem;    /* 360px: Standard mobile */
+  --breakpoint-mlg: 24.375rem; /* 390px: Large mobile */
+  --breakpoint-mxl: 26.875rem; /* 430px: Large mobile / phablet */
+
+  /* Color Palette */
+  --color-royal-purple: #6938F5;
+  --color-light-ray-purple: #8B68FF;
+  --color-deep-purple: #351078;
+  --color-accent-yellow: #FFE44D;
+  --color-leaf-green: #48B52D;
+  --color-deep-green: #176B25;
+  --color-warm-cream: #FFF5D6;
+  --color-cloud-white: #FFFFFF;
+  --color-primary-soft: #E7DEFF;
+  --color-primary-tint: #F5EEFF;
+  --color-outline-purple: #9D7FE5;
+  --color-light-primary: #4C00D3;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #E7DEFF;
+  --color-light-on-primary-container: #1E0060;
+  --color-light-secondary: #FFE44D;
+  --color-light-on-secondary: #351078;
+  --color-light-tertiary: #176B25;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-surface: #FFFBFF;
+  --color-light-on-surface: #1D1929;
+  --color-light-surface-container: #FFF5D6;
+  --color-light-surface-container-low: #F5EEFF;
+  --color-light-on-surface-variant: #484456;
+  --color-light-outline: #CAC3D9;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+
+  /* Border Radii */
+  --radius-sm: 6px;
+  --radius-DEFAULT: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Spacing Tokens */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Font Families */
+  --font-display: "Anek Gujarati", "Noto Sans Gujarati", sans-serif;
+  --font-headline: "Hind Vadodara", "Noto Sans Gujarati", sans-serif;
+  --font-body: "Noto Sans Gujarati", sans-serif;
+  --font-label: "Noto Sans Gujarati", sans-serif;
+
+  /* Typography Scale */
+  --text-display-lg: 48px;
+  --text-display-lg--line-height: 58px;
+  --text-display-lg--letter-spacing: -0.5px;
+  --text-display-lg--font-weight: 800;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 40px;
+  --text-display-lg-mobile--letter-spacing: -0.25px;
+  --text-display-lg-mobile--font-weight: 800;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 46px;
+  --text-headline-lg--letter-spacing: -0.25px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 34px;
+  --text-headline-lg-mobile--letter-spacing: 0px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-headline-md: 24px;
+  --text-headline-md--line-height: 32px;
+  --text-headline-md--letter-spacing: 0px;
+  --text-headline-md--font-weight: 700;
+
+  --text-headline-sm: 20px;
+  --text-headline-sm--line-height: 28px;
+  --text-headline-sm--letter-spacing: 0px;
+  --text-headline-sm--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 22px;
+  --text-body-sm--letter-spacing: 0px;
+  --text-body-sm--font-weight: 400;
+
+  --text-label-lg: 16px;
+  --text-label-lg--line-height: 22px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-md: 14px;
+  --text-label-md--line-height: 20px;
+  --text-label-md--letter-spacing: 0px;
+  --text-label-md--font-weight: 600;
+
+  --text-label-sm: 13px;
+  --text-label-sm--line-height: 18px;
+  --text-label-sm--letter-spacing: 0px;
+  --text-label-sm--font-weight: 500;
+
+  /* Transitions */
+  --transition-duration-state-change: 180ms;
+  --transition-duration-surface-enter: 280ms;
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+}
+
+html {
+  /* sticky header + comfortable anchor offset */
+  scroll-padding-top: 72px;
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Fluid Mobile-First Typography Helpers */
+.sk-hero-title {
+  font-size: clamp(1.625rem, 6.2vw, 3rem);
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+.sk-section-title {
+  font-size: clamp(1.45rem, 4.8vw, 2.25rem);
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+}
+
+.sk-card-title {
+  font-size: clamp(1.125rem, 3.6vw, 1.375rem);
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.sk-stat-value {
+  font-size: clamp(1.5rem, 5.5vw, 2.25rem);
+  line-height: 1.15;
+  font-weight: 800;
+}
+
+/* Hide scrollbars cleanly for horizontal swipe carousels */
+.sk-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.sk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.sk-sunburst {
+  background-color: #6938F5;
+  background-image: repeating-conic-gradient(
+    from 0deg at 50% 52%,
+    rgba(139, 104, 255, 0.28) 0deg 10deg,
+    transparent 10deg 20deg
+  );
+}
+
+.sk-ornate-strip {
+  background-image: radial-gradient(circle at 12px 50%, #FFE44D 2.5px, transparent 2.5px);
+  background-size: 24px 100%;
+}
+
+/* ── Page-load fade-in ──────────────────────────────────────────── */
+@keyframes sk-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.sk-page-enter {
+  animation: sk-fade-in 0.45s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-page-enter { animation: none; }
+}
+
+/* ── Scroll-reveal (intersection observer driven) ───────────────── */
+.sk-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+}
+
+.sk-reveal.sk-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-reveal,
+  .sk-reveal.sk-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ── Prevent horizontal overflow on all viewports ───────────────── */
+body {
+  overflow-x: clip;
+  -webkit-tap-highlight-color: rgba(105, 56, 245, 0.14);
+}
+
+/* ── Mobile-specific typography helpers ─────────────────────────── */
+/* Clamp sizes so text is always readable on 320px–430px */
+.sk-hero-title {
+  font-size: clamp(1.5rem, 7vw, 3rem) !important;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+@media (min-width: 640px) {
+  .sk-hero-title {
+    font-size: clamp(1.75rem, 5vw, 3rem) !important;
+  }
+}
+
+/* ── Mobile card base — prevents overflow/crush on narrow screens ── */
+.sk-mobile-card {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* ── Safe-area padding for bottom-fixed elements on iOS ─────────── */
+.sk-safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+/* ── Service card mobile CTA button — always full-width on mobile ── */
+@media (max-width: 767px) {
+  .sk-service-cta {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ── Step connector mobile — vertical rail exactly 24px minimum ──── */
+.sk-step-rail {
+  flex: 1;
+  min-height: 24px;
+  width: 3px;
+  background: rgba(105, 56, 245, 0.3);
+  border-radius: 9999px;
+  margin: 6px 0;
+}
+
+/* ── Testimonial card — consistent height on mobile carousel ─────── */
+@media (max-width: 767px) {
+  .sk-testimonial-card {
+    min-height: 220px;
+  }
+}
+
+/* ── Enquiry form input — min touch height 50px on mobile ─────────── */
+@media (max-width: 767px) {
+  .sk-form-input {
+    min-height: 52px !important;
+    font-size: 16px !important; /* prevents iOS zoom */
+  }
+  .sk-form-select {
+    min-height: 52px !important;
+    font-size: 16px !important;
+  }
+}
+
+/* ── Reels card — fixed width for horizontal swipe on mobile ─────── */
+@media (max-width: 767px) {
+  .sk-reel-card {
+    width: calc(85vw - 32px);
+    max-width: 300px;
+    min-width: 240px;
+    flex-shrink: 0;
+  }
+}
+
+/* ── Plan finder option buttons — always min 52px touch target ───── */
+.sk-finder-btn {
+  min-height: 52px;
+  touch-action: manipulation;
+}
+
+/* ── Footer mobile stacked layout ────────────────────────────────── */
+@media (max-width: 767px) {
+  .sk-footer-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+}
+
+/* ── Focus ring override for touch devices ───────────────────────── */
+@media (hover: none) and (pointer: coarse) {
+  *:focus-visible {
+    outline: 3px solid #FFE44D;
+    outline-offset: 2px;
+  }
+}
+
+/* ── Smooth scroll snap for testimonial carousel ─────────────────── */
+.sk-snap-carousel {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overflow-x: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+.sk-snap-item {
+  scroll-snap-align: start;
+  flex-shrink: 0;
+}
+
+/* ── Mobile section padding — tighter on small screens ───────────── */
+@media (max-width: 359px) {
+  .sk-section-pad {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+@media (min-width: 360px) and (max-width: 767px) {
+  .sk-section-pad {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* ── Mobile hero section — ensure image doesn't exceed viewport ──── */
+@media (max-width: 767px) {
+  .sk-hero-image-wrap {
+    max-height: 56vw;
+    overflow: hidden;
+  }
+}
+
+/* ── Prevent text from being clipped in service cards on small screens */
+@media (max-width: 359px) {
+  .sk-service-card-body {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
+
+/* ── Hamburger menu drawer — full viewport safety ────────────────── */
+@media (max-width: 767px) {
+  .sk-mobile-drawer {
+    max-height: calc(100dvh - 72px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+/* ── Swipe hint animation for carousels ──────────────────────────── */
+@keyframes sk-swipe-hint {
+  0%   { transform: translateX(0); opacity: 1; }
+  50%  { transform: translateX(8px); opacity: 0.6; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+.sk-swipe-hint {
+  animation: sk-swipe-hint 1.8s ease-in-out 1.2s 2 both;
+}
+
+/* ── Stats grid — balanced 2-col on mobile ─────────────────────────*/
+@media (max-width: 767px) {
+  .sk-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .sk-stat-third {
+    grid-column: span 2;
+  }
+}
+
+/* ── Process section — tighter step gap on smallest screens ─────── */
+@media (max-width: 359px) {
+  .sk-process-step-card {
+    padding: 12px;
+  }
+  .sk-process-step-card h3 {
+    font-size: 15px;
+  }
+}
+
+/* ── QA section — full readable answer card on mobile ───────────── */
+@media (max-width: 767px) {
+  .sk-qa-answer {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+}
+
+/* ── Sticky mobile CTA bar lives in Footer.tsx as inline JSX (z-40) ── */

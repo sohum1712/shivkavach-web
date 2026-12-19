@@ -1,0 +1,8 @@
+{
+  "name": "Shivkavach (શિવકવચ)",
+  "description": "ગુજરાતીમાં વીમા અને સુરક્ષા માર્ગદર્શન — પરિવાર, આરોગ્ય, વાહન, ઘર અને વ્યવસાય માટે સરળ વીમા સમજણ.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
